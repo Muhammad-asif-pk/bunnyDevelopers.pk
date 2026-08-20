@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunny Developers</title>
+</head>
+<style>
+  * {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+  }
+
+  body {
+    padding-top: 12px;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(136deg, rgb(211, 222, 223), rgb(154, 235, 217));
+  }
+
+  .container {
+    width: 100%;
+    max-width: 420px;
+    background-color: rgb(252, 250, 250);
+    padding: 10px 10px;
+    border-radius: 6px;
+
+  }
+
+  .header {
+    display: flex;
+    gap: 0px;
+    align-items: center;
+    color: rgb(236, 4, 4);
+    padding: 20px 10px;
+    font-size: 168%;
+  }
+
+  .header span {
+
+    color: #1e9445;
+  }
+
+  .header img {
+    width: 38%;
+  }
+
+  .question-btn {
+    padding: 17px 0px;
+    margin-left: 10px;
+    width: 100%;
+    max-width: 400px;
+    padding-right: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    background-color: transparent;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.212);
+    color: rgb(15, 134, 231);
+    gap: 10px;
+    font-size: 10px;
+  }
+
+
+  .question-btn:focus {
+    color: rgb(99, 14, 148);
+
+
+  }
+
+
+
+
+  .arrow {
+    font-size: 24px;
+    transition: 1s;
+
+  }
+
+  .question-item.active .arrow {
+    transform: rotate(180deg);
+    transition: 1s;
+  }
+
+  .question-item.active .question-btn {
+    border: none;
+  }
+
+  .answer-div {
+    color: rgba(0, 0, 0, 0.651);
+    transition: 1s;
+    max-height: 0;
+    overflow: hidden;
+    line-height: 23px;
+    padding-top: 0px;
+    padding: 0px 7px;
+  }
+
+  .question-item.active .answer-div {
+    color: rgba(0, 0, 0, 0.651);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.397);
+    transition: 1s;
+    height: 100%;
+    max-height: 200px;
+    padding-bottom: 15px;
+
+
+
+  }
+
+
+  .paragraph-div p {
+    padding: 20px 7px;
+    border-bottom: 1px solid black;
+    line-height: 23px;
+  }
+
+
+
+
+
+
+
+  .logo-div {
+
+    display: flex;
+    font-size: 13px;
+    font-weight: bold;
+    margin-left: 33%;
+    padding: 10px 0px;
+    text-align: center;
+    align-items: center;
+    gap: 4px;
+  }
+
+
+
+  .logo-div img {
+    width: 34px;
+  }
+
+  .logo-div p {
+    font-family: sans-serif;
+    /* Gives it a classic terminal/coding look */
+    font-size: 16px;
+    white-space: nowrap;
+    /* Keeps the text on a single line while typing */
+    overflow: hidden;
+    /* Hides the text until it's "typed" */
+    border-right: 2px solid #000000;
+    /* The blinking hacker cursor */
+    width: 0;
+    /* Starts with zero width */
+    animation: typing 3s steps(215, end) infinite alternate;
+
+  }
+
+  /* Typing Effect Animation */
+  @keyframes typing {
+    from {
+      width: 0;
+    }
+
+    to {
+      width: 16ch;
+    }
+
+    /* 'Muhammad Asif' is 14 characters long including the space */
+  }
+
+  /* Blinking Cursor Animation */
+  @keyframes blink {
+
+    from,
+    to {
+      border-color: transparent;
+    }
+
+    50% {
+      border-color: #00ff00;
+    }
+
+
+  }
+
+  /* ==========> Media ==== > */
+
+
+  @media (max-width: 480px) {
+
+    .header {
+      font-size: 140%;
+      padding: 20px;
+      color: #16879b;
+
+    }
+
+    .answer-div {
+      color: rgba(0, 0, 0, 0.651);
+      transition: 1s;
+      max-height: 0;
+      overflow: hidden;
+      line-height: 23px;
+      padding-top: 0px;
+      padding: 0px 7px;
+    }
+
+
+
+    .header span {
+      font-size: 30px;
+      color: rgb(238, 156, 3);
+      text-shadow: 0 0px 1px rgb(0, 0, 0);
+
+    }
+
+    .question-btn:focus {
+      color: rgb(99, 14, 148);
+
+
+    }
+
+    .question-item.active .question-btn {
+      color: rgb(99, 14, 148);
+    }
+
+    .question-btn {
+      width: 100%;
+      color: rgb(1, 86, 155);
+      gap: 17px;
+      display: flex;
+      justify-content: initial;
+      font-size: 10px;
+      flex-wrap: nowrap;
+
+
+    }
+
+    .arrow {
+      font-size: 18px;
+      transition: 1s;
+
+    }
+
+
+  }
+
+
+
+
+
+
+  /* ======> Splash Screen / Entry Animation Styles <====== */
+
+  #splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(136deg, rgb(211, 222, 223), rgb(156, 230, 248));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+
+  .splash-content {
+    text-align: center;
+    animation: popUp 0.8s ease-in-out;
+  }
+
+  .splash-content h2 {
+    font-size: 32px;
+    color: rgb(4, 143, 236);
+    text-shadow: 0 2px 1px rgb(0, 0, 0);
+  }
+
+  .splash-content span {
+    color: #fa1616c2;
+  }
+
+  .splash-content p {
+    margin-top: 10px;
+    font-size: 26px;
+    color: #333333;
+    font-weight: bold;
+  }
+
+  @keyframes popUp {
+    0% {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+
+    70% {
+      transform: scale(1.1);
+      opacity: 1;
+    }
+
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .splash-hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* ===================================================== */
+
+
+  .opening {
+    line-height: 20px;
+    font-weight: bold;
+  }
+
+  .last-line {
+    letter-spacing: 0px;
+  }
+</style>
+
+<body>
+
+
+</body>
+
+
+
+
+<div id="splash-screen">
+  <div class="splash-content">
+
+    <h2><img src="WhatsApp_Image_2026-08-18_at_4.50.00_AM-removebg-preview.png" alt=""></h2>
+    <div class="opening">
+      <p>BUNNY</p>
+      <p class="last-line">DEVELOPERS</p>
+
+    </div>
+
+  </div>
+</div>
+
+
+<div class="container">
+
+  <!-- ======> Header -->
+  <div class="header">
+    <h2>BUNNY <span>DEVELOPERS</span></h2>
+    <img src="WhatsApp_Image_2026-08-18_at_4.50.00_AM-removebg-preview.png" alt="">
+  </div>
+
+
+  <!-- =======> Question Button -->
+
+
+  <div class="question-main">
+
+    <div class="question-item">
+      <button class="question-btn">
+        <h2>M Ali Baig <small>(CEO)</small> of Bunny Developers </h2><span class="arrow">&#9662</span>
+      </button>
+
+      <div class="answer-div">
+        Ali serves as a dynamic Chief Executive Officer while
+        simultaneously navigating his fifth semester of undergraduate
+        studies in computer science at FAST University, showcasing an
+        exceptional blend of entrepreneurial leadership.</div>
+
+    </div>
+
+
+
+
+
+
+
+    <div class="question-item">
+      <button class="question-btn">
+        <h2>M Asif serves as <small>(COO)</small> of Bunny Developers </h2><span class="arrow">&#9662</span>
+      </button>
+
+      <div class="answer-div">
+        Muhammad Asif will serve as the COO of Bunny Developers,
+        bringing his expertise in various programming languages
+        while successfully completing his seventh semester of
+        BS English studies at the International Islamic University.
+      </div>
+
+    </div>
+
+
+
+
+    <div class="question-item">
+      <button class="question-btn">
+        <h2>Sarah Iqbal <small> (P.M)</small> of Bunny Developers</h2><span class="arrow">&#9662</span>
+      </button>
+
+      <div class="answer-div">
+        Sarah is a seventh-semester Mass Communication student
+        at Iqra University and will serve the company as Project
+        Manager, possessing strong expertise in Flutter development
+        and UI design, successfully bridging
+        media studies with modern technical proficiency.</div>
+
+    </div>
+    <div class="question-item">
+      <button class="question-btn">
+        <h2>Afer Sayab <small> (TL)</small> of Bunny Developers </h2><span class="arrow">&#9662</span>
+      </button>
+
+      <div class="answer-div">
+        Afer Sayab is a dedicated fourth-semester student
+        at NUML University who will serve as Team leader,
+        balancing his academic pursuits with professional
+        guidance, leadership
+        responsibilities, and active participation.</div>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- ===========> paragraph-div  ========> -->
+
+  <div class="paragraph-div">
+    <p><strong>Bunny Developers</strong> is an upcoming technology
+      company set to launch soon, specializing in the
+      development of innovative websites, cutting-edge
+      mobile applications, immersive gaming experiences,
+      and advanced artificial intelligence solutions.
+      With a strategic focus on digital excellence,
+      data-driven insights, and intelligent automation,
+      the company delivers high-performing, scalable,
+      and user-centric solutions tailored to
+      the demands of the modern digital landscape.
+      .</p>
+  </div>
+
+
+  <!-- ======> Logo =====> -->
+
+  <div class="logo-div">
+    <img src="WhatsApp Image 2026-08-18 at 4.50.00 AM.jpeg" alt="">
+    <p>Muhammad Asif &nbsp; &nbsp; </p>
+  </div>
+
+
+</div>
+
+<script>
+  let queBtn = document.querySelectorAll('.question-btn');
+  queBtn.forEach(ele => {
+    ele.addEventListener('click', function () {
+      let eachElement = this.closest('.question-item');
+      eachElement.classList.toggle(('active'))
+    })
+  })
+
+  // ======> Hide Splash Screen After 1.2 Seconds Automatically
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      let splash = document.getElementById('splash-screen');
+      if (splash) {
+        splash.classList.add('splash-hidden');
+      }
+    }, 1200); // 1.2 second baad ye foran khatam ho jaye ga
+  });
+</script>
+
+</html>
